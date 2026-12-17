@@ -3,13 +3,13 @@
   const isOrdersPage = location.pathname.endsWith('/orders.html');
   const isHomepage = location.pathname.includes('/Homepage/');
   if (isHomepage) document.documentElement.classList.add('kguhoo-homepage');
-  const blinkRule = isHomepage ? '@keyframes kguhoo-announcement-blink{0%,100%{opacity:1}50%{opacity:.25}} header > div:first-child > * { animation:kguhoo-announcement-blink 1.1s ease-in-out infinite; }' : '';
+  const blinkRule = isHomepage ? '@keyframes kguhoo-announcement-blink{0%,100%{opacity:1}50%{opacity:.25}} header > div:first-child > * { animation:kguhoo-announcement-blink .75s ease-in-out infinite; }' : '';
   const homepagePalette = isHomepage ? 'html.kguhoo-homepage body { background:#fff1f5 !important; } html.kguhoo-homepage main { background:#fff1f5 !important; } html.kguhoo-homepage header > div:nth-child(2) { background:#eef1f3 !important; } html.kguhoo-homepage main > div > section { background-image:none !important; } html.kguhoo-homepage main > div > section:nth-of-type(odd) { background-color:#fff1f5 !important; } html.kguhoo-homepage main > div > section:nth-of-type(even) { background-color:#e5fffb !important; } html.kguhoo-homepage body > div:first-of-type { background:#e5fffb !important; } html.kguhoo-homepage footer { background:#e5fffb !important; margin-top:0 !important; }' : '';
   announcementStyle.textContent = `${isOrdersPage ? 'header > div:first-child { background-color: transparent !important; }' : 'header > div:first-child { background-color: #ef4444 !important; }'} ${homepagePalette} ${blinkRule} .queue-status-highlight { gap: .65rem !important; padding: .5rem .9rem !important; border-radius: 9999px; background: #fff1f2 !important; color: #b91c1c !important; font-size: .75rem !important; line-height: 1rem !important; font-weight: 800 !important; box-shadow: 0 2px 8px rgba(185,28,28,.14); } .queue-status-highlight > span:first-child { width: .7rem !important; height: .7rem !important; flex: 0 0 auto; } nav[data-active-classes] a[aria-current="page"] { font-size: 1.125rem !important; line-height: 1.5rem !important; transform: scale(1.06); transform-origin: center; }`;
   document.head.appendChild(announcementStyle);
 
   const buttonHoverStyle = document.createElement('style');
-  buttonHoverStyle.textContent = 'button:not(:disabled), a[role="button"], a[class*="bg-"] { transition: transform 160ms ease; } button:not(:disabled):hover:not(:active), a[role="button"]:hover:not(:active), a[class*="bg-"]:hover:not(:active) { transform: scale(1.04); }';
+  buttonHoverStyle.textContent = '.animate-pulse, .animate-ping { animation-duration: .75s !important; } button:not(:disabled), a[role="button"], a[class*="bg-"] { transition: transform 160ms ease; } button:not(:disabled):hover:not(:active), a[role="button"]:hover:not(:active), a[class*="bg-"]:hover:not(:active) { transform: scale(1.04); }';
   document.head.appendChild(buttonHoverStyle);
 
   window.addEventListener('DOMContentLoaded', () => {
