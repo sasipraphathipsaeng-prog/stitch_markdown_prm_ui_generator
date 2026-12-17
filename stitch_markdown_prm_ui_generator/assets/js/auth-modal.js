@@ -9,7 +9,7 @@
   document.head.appendChild(announcementStyle);
 
   const buttonHoverStyle = document.createElement('style');
-  buttonHoverStyle.textContent = 'button:not(:disabled):hover, a[role="button"]:hover, a[class*="bg-"]:hover { filter: brightness(.88); }';
+  buttonHoverStyle.textContent = 'button:not(:disabled), a[role="button"], a[class*="bg-"] { transition: transform 160ms ease; } button:not(:disabled):hover:not(:active), a[role="button"]:hover:not(:active), a[class*="bg-"]:hover:not(:active) { transform: scale(1.04); }';
   document.head.appendChild(buttonHoverStyle);
 
   window.addEventListener('DOMContentLoaded', () => {
