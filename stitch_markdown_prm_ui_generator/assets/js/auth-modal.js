@@ -100,6 +100,28 @@
   const form = modal.querySelector('[data-auth-form]');
   const confirmWrap = modal.querySelector('[data-auth-confirm-wrap]');
   const error = modal.querySelector('[data-auth-error]');
+  form.querySelectorAll('input[type="password"]').forEach((input) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'relative';
+    input.parentNode.insertBefore(wrapper, input);
+    wrapper.appendChild(input);
+    input.classList.add('pr-12');
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-slate-400 transition hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#00CED1]';
+    toggle.setAttribute('aria-label', 'แสดงรหัสผ่าน');
+    toggle.setAttribute('title', 'แสดงรหัสผ่าน');
+    toggle.innerHTML = '<span class="material-symbols-outlined text-xl" aria-hidden="true">visibility</span>';
+    toggle.addEventListener('click', () => {
+      const showPassword = input.type === 'password';
+      input.type = showPassword ? 'text' : 'password';
+      toggle.setAttribute('aria-label', showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน');
+      toggle.setAttribute('title', showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน');
+      toggle.firstElementChild.textContent = showPassword ? 'visibility_off' : 'visibility';
+    });
+    wrapper.appendChild(toggle);
+  });
   const setMode = (next) => {
     mode = next;
     const register = mode === 'register';
@@ -113,7 +135,7 @@
     });
     error.classList.add('hidden');
   };
-  const close = () => { modal.querySelector('[data-auth-notice]')?.remove(); modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); form.reset(); };
+  const close = () => { modal.querySelector('[data-auth-notice]')?.remove(); form.querySelectorAll('input[name="password"], input[name="confirmPassword"]').forEach((input) => { input.type = 'password'; const icon = input.parentElement?.querySelector('button [aria-hidden="true"]'); const toggle = icon?.closest('button'); if (icon) icon.textContent = 'visibility'; if (toggle) { toggle.setAttribute('aria-label', 'แสดงรหัสผ่าน'); toggle.setAttribute('title', 'แสดงรหัสผ่าน'); } }); modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); form.reset(); };
   const open = (next = 'login') => { setMode(next); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.classList.add('overflow-hidden'); setTimeout(() => form.querySelector('input')?.focus(), 0); };
   modal.addEventListener('click', (event) => { const modeButton = event.target.closest('[data-auth-mode]'); if (modeButton) setMode(modeButton.dataset.authMode); if (event.target.closest('[data-auth-close]')) close(); });
   const readAccounts = () => {
