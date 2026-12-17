@@ -109,7 +109,7 @@
 
     const toggle = document.createElement('button');
     toggle.type = 'button';
-    toggle.className = 'absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-slate-400 transition hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#00CED1]';
+    toggle.className = 'absolute inset-y-0 right-0 flex w-12 items-center justify-center border-0 bg-transparent shadow-none rounded-r-xl text-slate-400 transition hover:text-slate-700 focus:outline-none';
     toggle.setAttribute('aria-label', 'แสดงรหัสผ่าน');
     toggle.setAttribute('title', 'แสดงรหัสผ่าน');
     toggle.innerHTML = '<span class="material-symbols-outlined text-xl" aria-hidden="true">visibility</span>';
