@@ -593,6 +593,7 @@
     if (!checkoutLinks.length) return;
 
     checkoutLinks.forEach((checkoutLink) => {
+      checkoutLink.dataset.authRequired = 'purchase';
       checkoutLink.addEventListener('click', (event) => {
         event.preventDefault();
 

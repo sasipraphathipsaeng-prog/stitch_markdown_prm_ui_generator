@@ -235,6 +235,23 @@
     close();
     location.reload();
   });
+  document.addEventListener('click', (event) => {
+    const purchaseTrigger = event.target.closest('[data-auth-required="purchase"]');
+    if (!purchaseTrigger) return;
+    let hasValidSession = false;
+    try {
+      const session = JSON.parse(localStorage.getItem('kguhooAuth') || 'null');
+      hasValidSession = Boolean(session?.name && readAccounts().some((account) => String(account.name || '').trim().toLocaleLowerCase() === String(session.name).trim().toLocaleLowerCase()));
+    } catch {
+      hasValidSession = false;
+    }
+    if (hasValidSession) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    open('login');
+    modal.querySelector('#auth-modal-title').textContent = 'เข้าสู่ระบบก่อนสั่งซื้อ';
+    modal.querySelector('#auth-modal-subtitle').textContent = 'กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนดำเนินการสั่งซื้อ';
+  }, true);
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
   document.addEventListener('click', (event) => { const trigger = event.target.closest('.login-button, .register-button'); if (!trigger) return; event.preventDefault(); event.stopImmediatePropagation(); open(trigger.classList.contains('register-button') ? 'register' : 'login'); }, true);
 })();
