@@ -110,6 +110,10 @@
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'absolute inset-y-0 right-0 flex w-12 items-center justify-center border-0 bg-transparent shadow-none rounded-r-xl text-slate-400 transition hover:text-slate-700 focus:outline-none';
+    toggle.style.setProperty('outline', 'none', 'important');
+    toggle.style.setProperty('border', '0', 'important');
+    toggle.style.setProperty('box-shadow', 'none', 'important');
+    toggle.style.setProperty('-webkit-tap-highlight-color', 'transparent');
     toggle.setAttribute('aria-label', 'แสดงรหัสผ่าน');
     toggle.setAttribute('title', 'แสดงรหัสผ่าน');
     toggle.innerHTML = '<span class="material-symbols-outlined text-xl" aria-hidden="true">visibility</span>';
@@ -119,6 +123,8 @@
       toggle.setAttribute('aria-label', showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน');
       toggle.setAttribute('title', showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน');
       toggle.firstElementChild.textContent = showPassword ? 'visibility_off' : 'visibility';
+      toggle.blur();
+      input.blur();
     });
     wrapper.appendChild(toggle);
   });
