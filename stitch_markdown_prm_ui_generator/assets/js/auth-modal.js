@@ -101,9 +101,24 @@
   modal.innerHTML = `<div class="absolute inset-0 bg-slate-950/45 backdrop-blur-sm" data-auth-close></div><section role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" class="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/5"><button type="button" aria-label="ปิดหน้าต่าง" data-auth-close class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"><span class="material-symbols-outlined">close</span></button><div class="bg-gradient-to-br from-cyan-50 via-white to-orange-50 px-7 pb-6 pt-8 sm:px-9"><div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#00CED1] text-white shadow-lg shadow-cyan-200"><span class="material-symbols-outlined text-2xl">person</span></div><p class="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-[#FF6F61]">KGU HOO MEMBER</p><h2 id="auth-modal-title" class="text-2xl font-extrabold tracking-tight text-slate-900">เข้าสู่ระบบ</h2><p id="auth-modal-subtitle" class="mt-2 text-sm leading-6 text-slate-500">เข้าสู่ระบบเพื่อจัดการคำสั่งซื้อและงานออกแบบของคุณ</p></div><div class="px-7 pb-8 pt-5 sm:px-9"><div class="mb-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1"><button type="button" data-auth-mode="login" class="rounded-lg bg-white px-3 py-2.5 text-sm font-bold text-[#00aeb1] shadow-sm transition">เข้าสู่ระบบ</button><button type="button" data-auth-mode="register" class="rounded-lg px-3 py-2.5 text-sm font-bold text-slate-500 transition">สมัครสมาชิก</button></div><form data-auth-form class="space-y-4"><label class="block"><span class="mb-1.5 block text-sm font-semibold text-slate-700">ชื่อผู้ใช้</span><input required name="name" autocomplete="username" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#00CED1] focus:ring-4 focus:ring-cyan-100" placeholder="กรอกชื่อผู้ใช้ของคุณ"></label><label class="block"><span class="mb-1.5 block text-sm font-semibold text-slate-700">รหัสผ่าน</span><input required name="password" type="password" minlength="4" autocomplete="current-password" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#00CED1] focus:ring-4 focus:ring-cyan-100" placeholder="อย่างน้อย 4 ตัวอักษร"></label><label data-auth-confirm-wrap class="hidden block"><span class="mb-1.5 block text-sm font-semibold text-slate-700">ยืนยันรหัสผ่าน</span><input name="confirmPassword" type="password" minlength="4" autocomplete="new-password" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#00CED1] focus:ring-4 focus:ring-cyan-100" placeholder="กรอกรหัสผ่านอีกครั้ง"></label><p data-auth-error class="hidden text-sm font-semibold text-red-500"></p><button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#00CED1] px-4 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-cyan-100 transition hover:bg-[#00b7ba] active:scale-[.99]"><span data-auth-submit>เข้าสู่ระบบ</span><span class="material-symbols-outlined text-lg">arrow_forward</span></button></form><p class="mt-5 text-center text-xs text-slate-400">ข้อมูลของคุณจะถูกเก็บไว้ในอุปกรณ์นี้เท่านั้น</p></div></section>`;
   document.body.appendChild(modal);
   let mode = 'login';
+  let purchasePromptActive = false;
+  const authHeader = modal.querySelector('#auth-modal-title').parentElement;
+  const purchaseImage = document.createElement('img');
+  purchaseImage.src = 'https://lh3.googleusercontent.com/aida-public/AB6AXuAOp8WSTYjJYYuVGdZh0l-rNpXcTdtzCghSOfDuUZVi2ZgdHFFfOgrLeyM2tVrXX4IGRwdrmea3HDO9mP28xekZGmVh77sE1q0-yUq6kmbT8w7uE_wpw9Cqz_jm-54LmWUINGwECp0E_L5tMji51RfrdH5Md1fCW6p_Xh7XTXozAvklyCe7U43vEoK3Y6KhNfFhh3W_q1K2fx0t2D7lzHr8qAYI-UUShldcNRKnOLY';
+  purchaseImage.alt = 'หูฟังถักแฮนด์เมดลายดอกเดซี่';
+  purchaseImage.className = 'hidden absolute right-7 top-1/2 h-24 w-24 -translate-y-1/2 rounded-2xl object-cover shadow-lg';
+  authHeader.classList.add('relative');
+  authHeader.appendChild(purchaseImage);
   const form = modal.querySelector('[data-auth-form]');
   const confirmWrap = modal.querySelector('[data-auth-confirm-wrap]');
   const error = modal.querySelector('[data-auth-error]');
+  const setPurchaseVisual = (enabled) => {
+    purchasePromptActive = enabled;
+    purchaseImage.classList.toggle('hidden', !enabled);
+    authHeader.style.paddingRight = enabled ? '8rem' : '';
+    modal.querySelector('#auth-modal-title').style.maxWidth = enabled ? 'calc(100% - 1rem)' : '';
+    modal.querySelector('#auth-modal-subtitle').style.maxWidth = enabled ? 'calc(100% - 1rem)' : '';
+  };
   form.querySelectorAll('input[type="password"]').forEach((input) => {
     const wrapper = document.createElement('div');
     wrapper.className = 'relative';
@@ -135,8 +150,8 @@
   const setMode = (next) => {
     mode = next;
     const register = mode === 'register';
-    modal.querySelector('#auth-modal-title').textContent = register ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ';
-    modal.querySelector('#auth-modal-subtitle').textContent = register ? 'สร้างบัญชีเพื่อบันทึกงานออกแบบและติดตามคำสั่งซื้อ' : 'เข้าสู่ระบบเพื่อจัดการคำสั่งซื้อและงานออกแบบของคุณ';
+    modal.querySelector('#auth-modal-title').textContent = register ? 'สมัครสมาชิก' : purchasePromptActive ? 'เข้าสู่ระบบก่อนสั่งซื้อ' : 'เข้าสู่ระบบ';
+    modal.querySelector('#auth-modal-subtitle').textContent = register ? (purchasePromptActive ? 'สร้างบัญชีเพื่อสั่งซื้อและติดตามสถานะคำสั่งซื้อ' : 'สร้างบัญชีเพื่อบันทึกงานออกแบบและติดตามคำสั่งซื้อ') : (purchasePromptActive ? 'กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนดำเนินการสั่งซื้อ' : 'เข้าสู่ระบบเพื่อจัดการคำสั่งซื้อและงานออกแบบของคุณ');
     modal.querySelector('[data-auth-submit]').textContent = register ? 'สร้างบัญชี' : 'เข้าสู่ระบบ';
     confirmWrap.classList.toggle('hidden', !register);
     modal.querySelectorAll('[data-auth-mode]').forEach((button) => {
@@ -145,8 +160,8 @@
     });
     error.classList.add('hidden');
   };
-  const close = () => { modal.querySelector('[data-auth-notice]')?.remove(); form.querySelectorAll('input[name="password"], input[name="confirmPassword"]').forEach((input) => { input.type = 'password'; const icon = input.parentElement?.querySelector('button [aria-hidden="true"]'); const toggle = icon?.closest('button'); if (icon) icon.textContent = 'visibility'; if (toggle) { toggle.setAttribute('aria-label', 'แสดงรหัสผ่าน'); toggle.setAttribute('title', 'แสดงรหัสผ่าน'); } }); modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); form.reset(); };
-  const open = (next = 'login') => { setMode(next); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.classList.add('overflow-hidden'); setTimeout(() => form.querySelector('input')?.focus(), 0); };
+  const close = () => { modal.querySelector('[data-auth-notice]')?.remove(); setPurchaseVisual(false); form.querySelectorAll('input[name="password"], input[name="confirmPassword"]').forEach((input) => { input.type = 'password'; const icon = input.parentElement?.querySelector('button [aria-hidden="true"]'); const toggle = icon?.closest('button'); if (icon) icon.textContent = 'visibility'; if (toggle) { toggle.setAttribute('aria-label', 'แสดงรหัสผ่าน'); toggle.setAttribute('title', 'แสดงรหัสผ่าน'); } }); modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); form.reset(); };
+  const open = (next = 'login', forPurchase = false) => { setPurchaseVisual(forPurchase); setMode(next); modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.classList.add('overflow-hidden'); setTimeout(() => form.querySelector('input')?.focus(), 0); };
   modal.addEventListener('click', (event) => { const modeButton = event.target.closest('[data-auth-mode]'); if (modeButton) setMode(modeButton.dataset.authMode); if (event.target.closest('[data-auth-close]')) close(); });
   const readAccounts = () => {
     try {
@@ -248,9 +263,7 @@
     if (hasValidSession) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    open('login');
-    modal.querySelector('#auth-modal-title').textContent = 'เข้าสู่ระบบก่อนสั่งซื้อ';
-    modal.querySelector('#auth-modal-subtitle').textContent = 'กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนดำเนินการสั่งซื้อ';
+    open('login', true);
   }, true);
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
   document.addEventListener('click', (event) => { const trigger = event.target.closest('.login-button, .register-button'); if (!trigger) return; event.preventDefault(); event.stopImmediatePropagation(); open(trigger.classList.contains('register-button') ? 'register' : 'login'); }, true);
